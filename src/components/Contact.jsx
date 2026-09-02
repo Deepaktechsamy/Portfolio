@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { AlertCircle, CheckCircle2, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import { budgetOptions, serviceOptions } from '../data/formOptions'
 import { site, whatsappLink } from '../data/site'
+import { buildMailtoHref, isLeadEndpointConfigured, submitLead } from '../lib/submitLead'
 
 const EMPTY = {
   name: '', email: '', phone: '', company: '', service: '', budget: '', message: '',
+  website: '', // honeypot — must stay empty; only bots fill it in
 }
 
 /** Pure validation so it is trivial to unit-test or extend. */
@@ -59,7 +61,12 @@ function Field({ id, label, error, required, children, className = '' }) {
 export default function Contact() {
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  // 'idle' | 'sending' | 'success' | 'error'
+  const [status, setStatus] = useState('idle')
+  const [failure, setFailure] = useState(null)
+  // 'api' when the enquiry was actually delivered, 'mailto' when we only
+  // handed it to the visitor's mail client — the wording differs.
+  const [deliveredVia, setDeliveredVia] = useState('api')
   const formRef = useRef(null)
   const reduce = useReducedMotion()
 
@@ -70,7 +77,7 @@ export default function Contact() {
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     const found = validate(values)
     setErrors(found)
@@ -82,35 +89,28 @@ export default function Contact() {
       return
     }
 
-    /* ──────────────────────────────────────────────────────────────────
-       TODO: wire this up to your real backend or form service, e.g.
-         await fetch('https://formspree.io/f/xxxxxxx', {
-           method: 'POST',
-           headers: { 'Content-Type': 'application/json' },
-           body: JSON.stringify(values),
-         })
-       Until then the enquiry is handed to the visitor's email client, so
-       the form genuinely works with no server behind it.
-       ────────────────────────────────────────────────────────────────── */
-    const body = [
-      `Name: ${values.name}`,
-      `Email: ${values.email}`,
-      values.phone && `Phone: ${values.phone}`,
-      values.company && `Company: ${values.company}`,
-      `Service: ${values.service}`,
-      `Budget: ${values.budget}`,
-      '',
-      values.message,
-    ]
-      .filter(Boolean)
-      .join('\n')
+    // No endpoint configured yet: hand the enquiry to the visitor's mail client
+    // so the form still does something useful.
+    if (!isLeadEndpointConfigured) {
+      window.location.href = buildMailtoHref(values, site.email)
+      setDeliveredVia('mailto')
+      setStatus('success')
+      setValues(EMPTY)
+      return
+    }
 
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
-      `Project enquiry — ${values.service}`
-    )}&body=${encodeURIComponent(body)}`
+    setStatus('sending')
+    setFailure(null)
 
-    setSent(true)
-    setValues(EMPTY)
+    try {
+      await submitLead(values)
+      setDeliveredVia('api')
+      setStatus('success')
+      setValues(EMPTY)
+    } catch (err) {
+      setStatus('error')
+      setFailure(err.message)
+    }
   }
 
   const fieldBorder = (name) =>
@@ -217,9 +217,10 @@ export default function Contact() {
           {/* ── Form ── */}
           <Reveal delay={0.1}>
             <div className="card relative rounded-3xl p-6 sm:p-8">
-              <AnimatePresence>
-                {sent && (
+              <AnimatePresence mode="wait">
+                {status === 'success' && (
                   <motion.div
+                    key="success"
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
@@ -229,18 +230,53 @@ export default function Contact() {
                   >
                     <CheckCircle2 className="mt-0.5 h-4.5 w-4.5 shrink-0 text-emerald-600" aria-hidden="true" />
                     <p className="text-sm leading-relaxed text-emerald-900">
-                      Your email app should have opened with the enquiry ready to send.
-                      If it didn&apos;t, email me directly at{' '}
-                      <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-2">
-                        {site.email}
-                      </a>
-                      .
+                      {deliveredVia === 'api' ? (
+                        <>
+                          <strong className="font-semibold">Thanks — your enquiry is in.</strong>{' '}
+                          I&apos;ll get back to you within 24 hours.
+                        </>
+                      ) : (
+                        <>
+                          <strong className="font-semibold">Your email app should have opened</strong>{' '}
+                          with the enquiry ready to send — it isn&apos;t sent until you hit send
+                          there. If nothing opened, email me at{' '}
+                          <a href={`mailto:${site.email}`} className="font-semibold underline underline-offset-2">
+                            {site.email}
+                          </a>
+                          .
+                        </>
+                      )}
+                    </p>
+                  </motion.div>
+                )}
+
+                {status === 'error' && (
+                  <motion.div
+                    key="error"
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.3 }}
+                    role="alert"
+                    className="mb-6 flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3.5"
+                  >
+                    <AlertCircle className="mt-0.5 h-4.5 w-4.5 shrink-0 text-rose-600" aria-hidden="true" />
+                    <p className="text-sm leading-relaxed text-rose-900">
+                      <strong className="font-semibold">That didn&apos;t send.</strong>{' '}
+                      {failure || 'Something went wrong.'} You can{' '}
+                      <a
+                        href={buildMailtoHref(values, site.email)}
+                        className="font-semibold underline underline-offset-2"
+                      >
+                        email me directly
+                      </a>{' '}
+                      instead — your answers are still filled in below.
                     </p>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              <form ref={formRef} onSubmit={handleSubmit} noValidate>
+              <form ref={formRef} onSubmit={handleSubmit} noValidate className="relative">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <Field id="name" label="Name" required error={errors.name}>
                     <input
@@ -331,12 +367,35 @@ export default function Contact() {
                   </Field>
                 </div>
 
+                {/*
+                  Honeypot. Hidden from sight and from assistive tech, and
+                  skipped by keyboard tabbing, so no real visitor can fill it —
+                  but form-spam bots fill every input they find.
+                */}
+                <div className="absolute left-[-9999px] top-0" aria-hidden="true">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website" name="website" type="text" tabIndex={-1}
+                    autoComplete="off" value={values.website} onChange={update}
+                  />
+                </div>
+
                 <button
                   type="submit"
-                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(100deg,#9333ea,#6366f1_55%,#3b82f6)] bg-[length:200%_100%] bg-left px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:shadow-brand-500/40 sm:text-base"
+                  disabled={status === 'sending'}
+                  className="group mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[linear-gradient(100deg,#9333ea,#6366f1_55%,#3b82f6)] bg-[length:200%_100%] bg-left px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-right hover:shadow-brand-500/40 disabled:pointer-events-none disabled:opacity-70 sm:text-base"
                 >
-                  Send Project Request
-                  <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                  {status === 'sending' ? (
+                    <>
+                      Sending
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      Send Project Request
+                      <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                    </>
+                  )}
                 </button>
 
                 <p className="mt-4 text-center text-xs text-muted">

@@ -62,12 +62,73 @@ grid never shifts while images load.
 
 To regenerate or restyle the mockups: `node scripts/generate-mockups.mjs`
 
-### Contact form
+### Contact form → Google Sheet + email
 
-The form validates fully client-side, then hands the enquiry to the visitor's email client
-via a pre-filled `mailto:` — so it genuinely works with no backend. To send server-side
-instead, replace the marked `TODO` block in `src/components/Contact.jsx` with a `fetch()` to
-Formspree, Resend, or your own endpoint.
+Submissions are appended as a row to your Google Sheet **and** emailed to you as
+a formatted table. The site is static, so the work happens in a Google Apps
+Script bound to the Sheet — free, no server, no third-party form service.
+
+**Until you complete the setup below**, the form falls back to opening the
+visitor's own mail client (and says so honestly), so it is never broken.
+
+#### One-time setup
+
+1. Open the Sheet → **Extensions → Apps Script**
+2. Delete the sample code, paste all of [`apps-script/Code.gs`](apps-script/Code.gs), **Save**
+3. In that file, change `SHARED_TOKEN` to any random string
+4. **Deploy → New deployment → Web app**
+   - Execute as: **Me**
+   - Who has access: **Anyone**  ← required; "Anyone with Google account" will not work
+5. Authorise when prompted (Google shows an "unverified app" warning for your
+   own scripts — *Advanced → Go to … (unsafe)*)
+6. Copy the deployment URL, ending in `/exec`
+7. Open that URL in a browser. You should see `{"ok":true,...}` — that confirms
+   the deployment before you touch the site
+8. Add both variables in **Vercel → Settings → Environment Variables**, then
+   redeploy so the new build picks them up:
+
+   ```
+   VITE_LEAD_ENDPOINT = https://script.google.com/macros/s/…/exec
+   VITE_LEAD_TOKEN    = the same string you set as SHARED_TOKEN
+   ```
+
+For local testing, put the same two lines in `.env.local` (see `.env.example`).
+
+> **Important:** anything prefixed `VITE_` is compiled into the public
+> JavaScript bundle. `VITE_LEAD_TOKEN` is therefore **not a secret** — it is a
+> spam speed bump that stops bots hitting the endpoint at random, nothing more.
+> Never put an API key or password in a `VITE_` variable.
+
+#### What happens on submit
+
+| Step | Where |
+| --- | --- |
+| Client-side validation | `src/components/Contact.jsx` |
+| POST as `text/plain` (avoids a CORS preflight Apps Script can't answer) | `src/lib/submitLead.js` |
+| Row appended, header row auto-created on first submission | `apps-script/Code.gs` |
+| HTML table email sent, `Reply-To` set to the prospect | `apps-script/Code.gs` |
+
+Sheet columns are `Timestamp, Name, Email, Phone, Company, Service, Budget,
+Message, Source`. Change `COLUMNS` and the matching `appendRow_` call to adjust.
+
+Because `Reply-To` is the prospect's address, hitting reply in Gmail answers
+them directly.
+
+#### Spam protection
+
+A hidden honeypot field (`website`) is off-screen, `aria-hidden`, and skipped by
+keyboard tabbing, so no real visitor can fill it. Anything that arrives with it
+filled is silently discarded. Combined with the shared token this stops ordinary
+form spam; for a serious volume problem, add Cloudflare Turnstile.
+
+#### If it stops working
+
+- **Nothing arrives:** open Apps Script → **Executions** to see the error.
+- **Every submission fails with "Couldn't reach the server":** you redeployed
+  the script and got a new `/exec` URL, or access is not set to *Anyone*.
+- **Emails stop:** consumer Gmail allows ~100 `MailApp` sends per day.
+- **You changed `Code.gs`:** you must **Deploy → Manage deployments → Edit →
+  Version: New version**. Saving alone does not update the live web app.
 
 ---
 
