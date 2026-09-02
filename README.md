@@ -1,0 +1,133 @@
+# DV. — Freelance Developer Portfolio
+
+A premium, light-themed portfolio site for a freelance web & software developer, built to
+convert visitors into project enquiries.
+
+**Stack:** React 19 · Vite 8 · Tailwind CSS v4 · React Router · Framer Motion ·
+Lucide React (UI glyphs) · React Icons (brand/tech logos)
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build → dist/
+npm run preview  # serve the production build
+```
+
+---
+
+## Make it yours
+
+All copy and content lives in `src/data/` — you should rarely need to touch a component.
+
+| File | What it controls |
+| --- | --- |
+| **`src/data/site.js`** | **Start here.** Name, logo, email, phone, WhatsApp, socials, nav links |
+| `src/data/services.js` | The 8 service cards |
+| `src/data/projects.js` | Portfolio grid + filter categories |
+| `src/data/testimonials.js` | Client reviews (currently placeholders) |
+| `src/data/process.js` | "How I work" timeline + the featured case study |
+| `src/data/techStack.js` | Technology wall, grouped by category |
+| `src/data/faqs.js` | FAQ accordion |
+| `src/data/whyMe.js` | "More than just development" cards |
+| `src/data/stats.js` | Hero stats and the animated counters |
+| `src/data/formOptions.js` | Contact form dropdown options |
+
+### Before you publish — the placeholder checklist
+
+Every item below ships as an obvious placeholder. Search the repo for `TODO`.
+
+1. **`src/data/site.js`** — real name, logo, email, phone, WhatsApp number, social URLs.
+2. **`index.html`** — `<title>`, meta description, and the three `https://example.com` URLs
+   (canonical + Open Graph). Add an `og-image.png` to `public/` for link previews.
+3. **`src/data/testimonials.js`** — replace the sample reviews with real, permission-granted
+   feedback, then set `testimonialsArePlaceholders = false` to hide the amber warning banner
+   that currently appears above the slider. If you have no reviews yet, delete
+   `<Testimonials />` from `src/pages/Home.jsx` instead of shipping fake ones.
+4. **Project images** — see below.
+5. **Contact form** — see below.
+
+### Project images
+
+`public/projects/*.svg` are generated placeholder mockups, not real screenshots. To use a
+real one, drop an image into `public/projects/` and point `image` at it in
+`src/data/projects.js`. Keep `width`/`height` matching the real pixel dimensions — they
+reserve space so the grid never shifts while images load.
+
+The mockups are drawn in a light UI palette to match the site. To regenerate or restyle
+them, edit the colour map in `scripts/generate-mockups.mjs` and run
+`node scripts/generate-mockups.mjs`.
+
+### Contact form
+
+The form validates fully client-side, then hands the enquiry to the visitor's email client
+via a pre-filled `mailto:` — so it genuinely works with no backend. To send server-side
+instead, replace the marked `TODO` block in `src/components/Contact.jsx` with a `fetch()` to
+Formspree, Resend, or your own endpoint.
+
+---
+
+## Structure
+
+```
+src/
+  components/
+    ui/            Reveal · SectionHeading · Button · Counter · Aurora
+    Navbar · Hero · HeroVisual · SocialProof · About · Services · Projects
+    CaseStudy · WhyChooseMe · Process · TechStack · Achievements
+    Testimonials · FAQ · CTA · Contact · Footer
+  data/            all content (see table above)
+  hooks/           useActiveSection — IntersectionObserver navbar scroll-spy
+  pages/           Home · NotFound
+```
+
+## Design system
+
+Light and professional: an off-white page, white cards with soft layered shadows, and a
+violet → indigo → blue accent. The CTA band and the footer stay dark navy on purpose —
+they anchor the page and make the closing call to action stand out. To make those light
+too, swap `bg-[linear-gradient(150deg,#0d0a2b,…)]` in `src/components/CTA.jsx` and
+`bg-navy-950` in `src/components/Footer.jsx`, then flip their text colours back to
+`text-ink` / `text-body`.
+
+Tokens live in `@theme` at the top of `src/index.css`:
+
+| Token group | Purpose |
+| --- | --- |
+| `--color-page` / `--color-card` / `--color-soft` | Page ground, raised cards, subtle bands |
+| `--color-line` / `--color-line-strong` | Hairline and hover borders |
+| `--color-ink` / `--color-body` / `--color-muted` / `--color-faint` | Heading, body, supporting, decorative text |
+| `--color-brand-50…700` | Accent ramp, deepened for contrast on white |
+| `--color-navy-*` | The inverse surfaces used by the CTA band and footer |
+
+Reusable primitives sit just below: `.card` / `.card-hover` (the standard raised card),
+`.glass`, `.gradient-text`, `.gradient-text-on-dark` (for the inverse bands),
+`.gradient-ring`, `.grid-lines` / `.grid-lines-dark`. Change the palette there and it
+propagates everywhere.
+
+**Text contrast** (measured against white): ink 18.7:1, body 7.6:1, muted 4.8:1,
+brand-600 6.2:1 — all clear WCAG AA for body text. `--color-faint` is 3.6:1 and is
+reserved for decorative chrome (code line numbers, separators), never body copy.
+
+## Notes on performance & accessibility
+
+- Images are lazy-loaded with explicit `width`/`height`, so there is no layout shift.
+- Vendor code is split into `motion` / `icons` / `vendor` chunks for long-term caching.
+- Icons are imported by name so unused ones are tree-shaken out.
+- Every animation is transform/opacity only, and the whole site honours
+  `prefers-reduced-motion` (both in CSS and via Framer Motion's `useReducedMotion`).
+- One `<h1>`, no heading-level skips, semantic landmarks, a skip link, labelled inputs,
+  and visible focus rings throughout.
+
+## Deploying
+
+`npm run build` outputs a static `dist/`. Deploy to Netlify, Vercel, Cloudflare Pages, or
+any static host.
+
+Because the app uses `BrowserRouter`, configure a SPA fallback so deep links resolve —
+rewrite all paths to `/index.html`. On Netlify:
+
+```
+/*  /index.html  200
+```
+
+Vercel and Cloudflare Pages detect this automatically for SPAs.

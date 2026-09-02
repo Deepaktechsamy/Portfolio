@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Project mockup">
+  <defs>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f8fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="864" cy="-40" rx="440" ry="300" fill="url(#glow)"/>
+  <!-- browser chrome -->
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <path d="M40 58a18 18 0 0 1 18-18h1084a18 18 0 0 1 18 18v34H40z" fill="#f8fafc"/>
+  <line x1="40" y1="92" x2="1160" y2="92" stroke="#0f172a" stroke-width="1.5"/>
+  <circle cx="72" cy="66" r="6" fill="#ff5f57"/><circle cx="94" cy="66" r="6" fill="#febc2e"/><circle cx="116" cy="66" r="6" fill="#28c840"/>
+  <rect x="150" y="54" width="420" height="24" rx="12" fill="#f1f5f9" />
+  <text x="166" y="71" font-family="Sora, Inter, system-ui, sans-serif" font-size="12" font-weight="500" fill="#64748b" text-anchor="start">app.example.com/dashboard</text>
+  <rect x="1030" y="54" width="130" height="24" rx="12" fill="#f1f5f9" />
+  <rect x="1046" y="64" width="98" height="6" rx="4" fill="#cbd5e1" />
+  <g>
+    <rect x="56" y="108" width="200" height="640" rx="0" fill="#f1f5f9" />
+    <line x1="256" y1="108" x2="256" y2="748" stroke="#0f172a" stroke-width="1.5"/>
+    <rect x="84" y="132" width="30" height="30" rx="8" fill="url(#acc)" /><rect x="124" y="143" width="70" height="10" rx="4" fill="#94a3b8" />
+    <rect x="76" y="196" width="160" height="34" rx="8" fill="none" />
+      <rect x="92" y="206" width="14" height="14" rx="4" fill="#cbd5e1" />
+      <rect x="118" y="210" width="70" height="8" rx="4" fill="#cbd5e1" /><rect x="76" y="242" width="160" height="34" rx="8" fill="#ede9fe" />
+      <rect x="92" y="252" width="14" height="14" rx="4" fill="url(#acc)" />
+      <rect x="118" y="256" width="84" height="8" rx="4" fill="#4f46e5" /><rect x="76" y="288" width="160" height="34" rx="8" fill="none" />
+      <rect x="92" y="298" width="14" height="14" rx="4" fill="#cbd5e1" />
+      <rect x="118" y="302" width="70" height="8" rx="4" fill="#cbd5e1" /><rect x="76" y="334" width="160" height="34" rx="8" fill="none" />
+      <rect x="92" y="344" width="14" height="14" rx="4" fill="#cbd5e1" />
+      <rect x="118" y="348" width="70" height="8" rx="4" fill="#cbd5e1" /><rect x="76" y="380" width="160" height="34" rx="8" fill="none" />
+      <rect x="92" y="390" width="14" height="14" rx="4" fill="#cbd5e1" />
+      <rect x="118" y="394" width="70" height="8" rx="4" fill="#cbd5e1" /><rect x="76" y="426" width="160" height="34" rx="8" fill="none" />
+      <rect x="92" y="436" width="14" height="14" rx="4" fill="#cbd5e1" />
+      <rect x="118" y="440" width="70" height="8" rx="4" fill="#cbd5e1" />
+    <rect x="76" y="640" width="160" height="84" rx="10" fill="#f8fafc" stroke="#0f172a"/>
+    <rect x="96" y="664" width="90" height="9" rx="4" fill="#94a3b8" /><rect x="96" y="684" width="60" height="8" rx="4" fill="#cbd5e1" />
+    <rect x="96" y="700" width="80" height="20" rx="10" fill="url(#acc)" />
+    <text x="288" y="148" font-family="Sora, Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">Overview</text>
+    <rect x="1000" y="122" width="128" height="32" rx="8" fill="url(#acc)" /><text x="1064" y="143" font-family="Sora, Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">+ New Report</text>
+    <rect x="288" y="178" width="196" height="104" rx="12" fill="#ffffff" stroke="#0f172a"/>
+        <text x="308" y="208" font-family="Sora, Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="start">Revenue</text>
+        <text x="308" y="244" font-family="Sora, Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">₹8.4L</text>
+        <rect x="308" y="254" width="52" height="20" rx="10" fill="#dcfce7" />
+        <text x="334" y="268" font-family="Sora, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">+18%</text><rect x="504" y="178" width="196" height="104" rx="12" fill="#ffffff" stroke="#0f172a"/>
+        <text x="524" y="208" font-family="Sora, Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="start">Customers</text>
+        <text x="524" y="244" font-family="Sora, Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">1,284</text>
+        <rect x="524" y="254" width="52" height="20" rx="10" fill="#dcfce7" />
+        <text x="550" y="268" font-family="Sora, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">+9%</text><rect x="720" y="178" width="196" height="104" rx="12" fill="#ffffff" stroke="#0f172a"/>
+        <text x="740" y="208" font-family="Sora, Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="start">Orders</text>
+        <text x="740" y="244" font-family="Sora, Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">3,910</text>
+        <rect x="740" y="254" width="52" height="20" rx="10" fill="#dcfce7" />
+        <text x="766" y="268" font-family="Sora, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">+24%</text><rect x="936" y="178" width="196" height="104" rx="12" fill="#ffffff" stroke="#0f172a"/>
+        <text x="956" y="208" font-family="Sora, Inter, system-ui, sans-serif" font-size="11" font-weight="500" fill="#64748b" text-anchor="start">Churn</text>
+        <text x="956" y="244" font-family="Sora, Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">1.2%</text>
+        <rect x="956" y="254" width="52" height="20" rx="10" fill="#ffe4e6" />
+        <text x="982" y="268" font-family="Sora, Inter, system-ui, sans-serif" font-size="10" font-weight="700" fill="#e11d48" text-anchor="middle">-4%</text>
+    <rect x="288" y="306" width="520" height="244" rx="12" fill="#ffffff" stroke="#0f172a"/>
+    <text x="312" y="338" font-family="Sora, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Revenue Growth</text>
+    <polyline points="316,510 380,478 444,492 508,436 572,448 636,394 700,356 780,318"
+      fill="none" stroke="url(#acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M316 510 380 478 444 492 508 436 572 448 636 394 700 356 780 318 780 526 316 526z" fill="url(#glow)"/>
+    <rect x="316" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="384" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="452" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="520" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="588" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="656" y="536" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="724" y="536" width="34" height="6" rx="4" fill="#cbd5e1" />
+    <rect x="828" y="306" width="300" height="244" rx="12" fill="#ffffff" stroke="#0f172a"/>
+    <text x="852" y="338" font-family="Sora, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Traffic Sources</text>
+    <rect x="856" y="372" width="34" height="128" rx="6" fill="url(#acc)" />
+      <rect x="856" y="512" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="922" y="412" width="34" height="88" rx="6" fill="#cbd5e1" />
+      <rect x="922" y="512" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="988" y="440" width="34" height="60" rx="6" fill="#cbd5e1" />
+      <rect x="988" y="512" width="34" height="6" rx="4" fill="#cbd5e1" /><rect x="1054" y="464" width="34" height="36" rx="6" fill="#cbd5e1" />
+      <rect x="1054" y="512" width="34" height="6" rx="4" fill="#cbd5e1" />
+    <rect x="288" y="574" width="840" height="174" rx="12" fill="#ffffff" stroke="#0f172a"/>
+    <text x="312" y="606" font-family="Sora, Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Recent Activity</text>
+    <line x1="288" y1="622" x2="1128" y2="622" stroke="#0f172a" stroke-width="1.5"/>
+    <circle cx="324" cy="652" r="11" fill="#0f172a"/>
+      <rect x="348" y="647" width="210" height="8" rx="4" fill="#cbd5e1" /><rect x="600" y="647" width="120" height="8" rx="4" fill="#cbd5e1" /><rect x="760" y="647" width="90" height="8" rx="4" fill="#cbd5e1" />
+      <rect x="1024" y="641" width="68" height="20" rx="10" fill="#dcfce7" /><circle cx="324" cy="690" r="11" fill="#0f172a"/>
+      <rect x="348" y="685" width="210" height="8" rx="4" fill="#cbd5e1" /><rect x="600" y="685" width="120" height="8" rx="4" fill="#cbd5e1" /><rect x="760" y="685" width="90" height="8" rx="4" fill="#cbd5e1" />
+      <rect x="1024" y="679" width="68" height="20" rx="10" fill="#f1f5f9" /><circle cx="324" cy="728" r="11" fill="#0f172a"/>
+      <rect x="348" y="723" width="210" height="8" rx="4" fill="#cbd5e1" /><rect x="600" y="723" width="120" height="8" rx="4" fill="#cbd5e1" /><rect x="760" y="723" width="90" height="8" rx="4" fill="#cbd5e1" />
+      <rect x="1024" y="717" width="68" height="20" rx="10" fill="#f1f5f9" /></g>
+</svg>
