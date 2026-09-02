@@ -282,7 +282,7 @@ export default function HeroVisual() {
             ))}
           </span>
           <span className="text-[0.65rem] font-semibold text-body">
-            8 projects <span className="text-muted">shipped</span>
+            6 projects <span className="text-muted">shipped</span>
           </span>
         </div>
       </FloatCard>

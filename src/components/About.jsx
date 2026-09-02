@@ -78,8 +78,8 @@ function WorkspaceVisual() {
 
       {/* floating badge */}
       <div className="card animate-float-slow absolute -bottom-5 right-4 rounded-2xl px-4 py-3 shadow-xl shadow-slate-900/10 sm:-right-6">
-        <p className="font-display text-lg font-bold text-ink">4+ yrs</p>
-        <p className="text-[0.65rem] text-muted">building for the web</p>
+        <p className="font-display text-lg font-bold text-ink">6+ projects</p>
+        <p className="text-[0.65rem] text-muted">built &amp; deployed</p>
       </div>
     </div>
   )
@@ -102,15 +102,14 @@ export default function About() {
               eyebrow="About Me"
               title="Turning Ideas Into"
               titleAccent="Powerful Digital Products"
-              description="I help startups, entrepreneurs and established businesses turn ideas into fast, modern and reliable digital products — from a simple business website to a custom software platform."
+              description="I help startups, small businesses and entrepreneurs turn ideas into fast, modern and reliable digital products — from a simple business website to a custom software platform."
             />
 
             <Reveal delay={0.16}>
               <p className="mt-5 max-w-xl leading-relaxed text-muted">
-                The focus is always the same: clean design, real performance, code that
-                scales, and a result that measurably helps the business. You get a
-                developer who asks about your customers before asking about your colour
-                palette.
+                My focus is always the same: clean design, real performance, code that
+                scales, and a result that helps the business. You get a developer who
+                asks about your customers before asking about your colour palette.
               </p>
             </Reveal>
 

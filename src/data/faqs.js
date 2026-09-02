@@ -18,7 +18,7 @@ export const faqs = [
   {
     question: 'Can you redesign my existing website?',
     answer:
-      'Absolutely — redesigns are a large share of my work. I start with an audit of the current site: what performs, what leaks visitors, and what needs to carry over for SEO. Rankings and existing URLs are preserved with proper redirects.',
+      'Yes, and it is some of my favourite work. I start with an audit of the current site: what performs, what leaks visitors, and what needs to carry over for SEO. Rankings and existing URLs are preserved with proper redirects.',
   },
   {
     question: 'Do you provide website maintenance?',
@@ -38,6 +38,6 @@ export const faqs = [
   {
     question: 'Do you work with international clients?',
     answer:
-      'Yes. I work remotely with clients across time zones, communicate over email, WhatsApp and video calls, and schedule overlap hours where needed. Invoicing in your local currency is fine.',
+      'Yes. I work remotely, communicate over email, WhatsApp and video calls, and will schedule overlap hours for your time zone. Invoicing in your local currency is fine.',
   },
 ]

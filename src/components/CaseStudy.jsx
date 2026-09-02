@@ -67,6 +67,11 @@ export default function CaseStudy() {
                   </div>
                 ))}
               </dl>
+              {caseStudy.metricsNote && (
+                <p className="mt-3 text-xs text-muted lg:text-right">
+                  {caseStudy.metricsNote}
+                </p>
+              )}
             </Reveal>
           </div>
 

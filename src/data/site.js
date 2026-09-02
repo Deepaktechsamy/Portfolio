@@ -11,8 +11,8 @@ export const site = {
   role: 'Freelance Web & Software Developer',
   tagline: 'Building modern digital experiences for ambitious businesses.',
 
-  // TODO: replace these three with your real details before sharing the site.
-  email: 'hello@example.com',
+  email: 'deepaktechsol@gmail.com',
+  // TODO: replace these two with your real number before sharing the site.
   phone: '+91 90000 00000',
   whatsapp: '919000000000',         // digits only, with country code
   location: 'India · Working with clients worldwide',

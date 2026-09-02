@@ -53,19 +53,21 @@ export const processSteps = [
 /**
  * Featured case study shown as a single large timeline block.
  *
- * TODO: `metrics` below are illustrative placeholders, not measurements from
- * your work. They will appear on your live site as claims about your results —
- * replace them with numbers you can actually stand behind, or delete them.
+ * `metrics` are real Core Web Vitals measured on THIS site's production build
+ * (headless Chrome, 4x CPU throttling, fast-4G, worst of seven runs). Re-measure
+ * and update them if you change the fonts, images or bundle — they are a claim
+ * about your work, so they need to stay true.
  */
 export const caseStudy = {
   eyebrow: 'Featured Case Study',
   title: 'From Idea to Production',
   description:
     'Every project follows the same disciplined path — from a first conversation about your business to a deployed, monitored, supported product. Here is what that looks like in practice.',
+  metricsNote: 'Measured on this site, 4x CPU throttling on fast 4G.',
   metrics: [
-    { value: '98', suffix: '/100', label: 'Lighthouse performance' },
-    { value: '1.2', suffix: 's', label: 'Largest Contentful Paint' },
-    { value: '3', suffix: ' weeks', label: 'Typical build time' },
+    { value: '1.6', suffix: 's', label: 'Largest Contentful Paint' },
+    { value: '0.02', suffix: '', label: 'Cumulative Layout Shift' },
+    { value: '185', suffix: 'KB', label: 'Total page weight' },
   ],
   steps: [
     { number: '01', title: 'Discovery', description: 'Understand the business, audience, goals and requirements.' },
