@@ -118,16 +118,41 @@ reserved for decorative chrome (code line numbers, separators), never body copy.
 - One `<h1>`, no heading-level skips, semantic landmarks, a skip link, labelled inputs,
   and visible focus rings throughout.
 
-## Deploying
+## Deploying to Vercel
 
-`npm run build` outputs a static `dist/`. Deploy to Netlify, Vercel, Cloudflare Pages, or
-any static host.
+`npm run build` outputs a static `dist/`. `vercel.json` is already committed and provides
+the SPA rewrite React Router needs (without it, any path other than `/` returns a 404),
+plus long-lived cache headers for hashed assets.
 
-Because the app uses `BrowserRouter`, configure a SPA fallback so deep links resolve —
-rewrite all paths to `/index.html`. On Netlify:
+**1 — create the GitHub repo** at https://github.com/new (name it e.g. `portfolio`,
+leave it empty — no README, no .gitignore).
 
+**2 — push:**
+
+```bash
+git remote add origin https://github.com/Deepaktechsamy/portfolio.git
+git push -u origin main
 ```
-/*  /index.html  200
-```
 
-Vercel and Cloudflare Pages detect this automatically for SPAs.
+**3 — import to Vercel:** go to https://vercel.com/new, pick the repo, and accept the
+detected settings — Framework **Vite**, build `npm run build`, output `dist`. No
+environment variables are needed.
+
+Every push to `main` redeploys automatically; pull requests get preview URLs.
+
+### After the first deploy
+
+Vercel gives you a `*.vercel.app` URL. Update the three placeholder URLs in `index.html`
+so search engines and link previews point at the real site:
+
+- `<link rel="canonical" href="…">`
+- `<meta property="og:url" content="…">`
+- `<meta property="og:image" content="…">` — and add the image at `public/og-image.png`
+  (1200×630) so shared links show a preview card.
+
+Also update `"url"` in the JSON-LD block near the bottom of `<head>`.
+
+### Other hosts
+
+`public/_redirects` covers Netlify. Cloudflare Pages needs the same single line in a
+`_redirects` file, which is already there.
