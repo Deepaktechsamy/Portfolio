@@ -48,14 +48,19 @@ Every item below ships as an obvious placeholder. Search the repo for `TODO`.
 
 ### Project images
 
-`public/projects/*.svg` are generated placeholder mockups, not real screenshots. To use a
-real one, drop an image into `public/projects/` and point `image` at it in
-`src/data/projects.js`. Keep `width`/`height` matching the real pixel dimensions — they
-reserve space so the grid never shifts while images load.
+The project grid in `src/data/projects.js` lists **real repositories** from
+github.com/Deepaktechsamy. Each card links to its source; a "Live Demo" button
+appears automatically for any project whose `liveUrl` is set.
 
-The mockups are drawn in a light UI palette to match the site. To regenerate or restyle
-them, edit the colour map in `scripts/generate-mockups.mjs` and run
-`node scripts/generate-mockups.mjs`.
+Right now every `liveUrl` is `null` because the Vercel deployments for `eDrive`,
+`ecom` and `portfo` all return 404. Redeploy them and paste the URLs in.
+
+The images in `public/projects/*.svg` are **illustrative mockups, not
+screenshots** of these projects. Replace each with a real screenshot once the
+sites are live — keep `width`/`height` matching the real pixel dimensions so the
+grid never shifts while images load.
+
+To regenerate or restyle the mockups: `node scripts/generate-mockups.mjs`
 
 ### Contact form
 

@@ -1,135 +1,79 @@
 /**
- * Projects. Add, remove or reorder freely — the grid and the category
- * filter both derive from this array.
+ * Projects — every entry here is a real repository on your GitHub account.
+ * Add, remove or reorder freely; the grid and the category filter both derive
+ * from this array.
  *
- * `image` points at /public/projects/*.svg. Those are placeholder mockups:
- * drop a real screenshot at the same path (or change the path) and the card
- * updates with no code changes. Keep `width`/`height` matching the real
- * aspect ratio so the grid never shifts while images load.
+ * `repoUrl` is the source (always shown). `liveUrl` renders a "Live Demo"
+ * button only when it is set — right now none are, because the Vercel
+ * deployments for eDrive, ecom and portfo all return 404. Redeploy them and
+ * paste the URLs back in; the buttons appear automatically.
+ *
+ * `image` points at an ILLUSTRATIVE mockup in /public/projects, not a
+ * screenshot of the project. Replace each one with a real screenshot once the
+ * sites are live again — keep `width`/`height` matching the real pixel size so
+ * the grid never shifts while images load.
+ *
+ * Two repositories are deliberately excluded because they are empty:
+ * `client-demo` and `clothing_web` (0 KB, no files). Push code to them and they
+ * are worth adding.
  */
-export const projectCategories = [
-  'All',
-  'React',
-  'WordPress',
-  'Custom Website',
-  'E-commerce',
-  'Software',
-]
+export const projectCategories = ['All', 'E-commerce', 'Full Stack', 'Frontend']
 
 export const projects = [
   {
-    slug: 'legal-services-platform',
-    title: 'Legal Services Platform',
-    category: 'React',
-    label: 'Web Platform',
-    description:
-      'Service discovery and enquiry platform with structured service pages, document checklists and a multi-step lead capture flow.',
-    tech: ['React', 'Next.js', 'Tailwind CSS'],
-    image: '/projects/legal-platform.svg',
-    width: 1200,
-    height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-    featured: true,
-  },
-  {
-    slug: 'ecommerce-platform',
-    title: 'Modern E-commerce Platform',
+    slug: 'ecom',
+    title: 'E-commerce Platform',
     category: 'E-commerce',
-    label: 'Online Store',
+    label: 'Full-stack store',
     description:
-      'Responsive storefront with product management, cart, checkout and payment integration, plus an order dashboard for the owner.',
-    tech: ['React', 'Node.js', 'Payments'],
+      'Online storefront with a separate admin panel for products and orders. JWT authentication, Cloudinary image uploads, and checkout wired to both Stripe and Razorpay.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe'],
     image: '/projects/ecommerce.svg',
     width: 1200,
     height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-    featured: true,
+    repoUrl: 'https://github.com/Deepaktechsamy/ecom',
+    liveUrl: null, // TODO: redeploy, then paste the URL here
   },
   {
-    slug: 'corporate-wordpress',
-    title: 'Corporate WordPress Website',
-    category: 'WordPress',
-    label: 'Business Website',
+    slug: 'edrive',
+    title: 'eDrive — Document Workspace',
+    category: 'Full Stack',
+    label: 'Full-stack app',
     description:
-      'SEO-friendly WordPress build on a custom theme, with a simple editing experience so the team can update content themselves.',
-    tech: ['WordPress', 'PHP', 'Custom Theme'],
-    image: '/projects/wordpress-corporate.svg',
-    width: 1200,
-    height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-  },
-  {
-    slug: 'business-dashboard',
-    title: 'Business Management Dashboard',
-    category: 'Software',
-    label: 'Custom Software',
-    description:
-      'Admin dashboard for managing customers, analytics and daily operations, with role-based access and exportable reports.',
-    tech: ['React', 'REST API', 'MongoDB'],
+      'File workspace where users upload documents, read them in an in-browser PDF viewer, and ask questions about their contents through the Gemini API. Token-based auth over a MongoDB backend.',
+    tech: ['React', 'Node.js', 'MongoDB', 'Gemini API'],
     image: '/projects/dashboard.svg',
     width: 1200,
     height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-    featured: true,
+    repoUrl: 'https://github.com/Deepaktechsamy/eDrive',
+    liveUrl: null, // TODO: redeploy, then paste the URL here
   },
   {
-    slug: 'healthcare-website',
-    title: 'Healthcare & Clinic Website',
-    category: 'Custom Website',
-    label: 'Business Website',
+    slug: 'portfo',
+    title: 'Portfolio Web App',
+    category: 'Frontend',
+    label: 'React + TypeScript',
     description:
-      'Clinic website with service pages, doctor profiles, an appointment enquiry form and one-tap WhatsApp booking.',
-    tech: ['React', 'Next.js', 'WhatsApp API'],
-    image: '/projects/healthcare.svg',
-    width: 1200,
-    height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-  },
-  {
-    slug: 'lead-management-system',
-    title: 'Lead Management System',
-    category: 'Software',
-    label: 'Custom CRM',
-    description:
-      'CRM-style application for tracking leads, follow-ups and sales activity, with pipeline stages and team assignment.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    image: '/projects/crm.svg',
-    width: 1200,
-    height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
-  },
-  {
-    slug: 'saas-landing-platform',
-    title: 'SaaS Landing Platform',
-    category: 'Custom Website',
-    label: 'Landing Page',
-    description:
-      'High-converting marketing site with pricing tiers, feature storytelling and a signup flow tuned for paid-traffic campaigns.',
-    tech: ['React', 'Tailwind CSS', 'Framer Motion'],
+      'Single-page portfolio built with React and TypeScript on Vite, using shadcn/ui components, Tailwind CSS and validated forms via React Hook Form, with Vitest covering the form logic.',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Vitest'],
     image: '/projects/saas-landing.svg',
     width: 1200,
     height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
+    repoUrl: 'https://github.com/Deepaktechsamy/portfo',
+    liveUrl: null, // TODO: redeploy, then paste the URL here
   },
   {
-    slug: 'restaurant-website',
-    title: 'Restaurant & Local Business Site',
-    category: 'WordPress',
-    label: 'Local Business',
+    slug: 'html-portfolio',
+    title: 'First Portfolio Site',
+    category: 'Frontend',
+    label: 'Hand-coded HTML/CSS',
     description:
-      'Menu-driven website with gallery, table enquiry form, Google Maps and local SEO built in for nearby search visibility.',
-    tech: ['WordPress', 'Elementor', 'Local SEO'],
-    image: '/projects/restaurant.svg',
+      'My first portfolio, written by hand in HTML and CSS with no framework — the groundwork for everything above. Kept here because the fundamentals still matter.',
+    tech: ['HTML', 'CSS'],
+    image: '/projects/wordpress-corporate.svg',
     width: 1200,
     height: 800,
-    liveUrl: '#',
-    caseStudyUrl: '#',
+    repoUrl: 'https://github.com/Deepaktechsamy/html-portfolio',
+    liveUrl: null,
   },
 ]

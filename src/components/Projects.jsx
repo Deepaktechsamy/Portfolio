@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { FaGithub } from 'react-icons/fa6'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import { projectCategories, projects } from '../data/projects'
@@ -52,24 +53,32 @@ function ProjectCard({ project }) {
 
         <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
           <a
-            href={project.liveUrl}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-soft px-3.5 py-2 text-xs font-semibold text-body transition-colors hover:bg-soft hover:text-ink"
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-soft px-3.5 py-2 text-xs font-semibold text-body transition-colors hover:bg-line hover:text-ink"
           >
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            Live Website
-            <span className="sr-only"> for {project.title}</span>
+            <FaGithub className="h-3.5 w-3.5" aria-hidden="true" />
+            View Code
+            <span className="sr-only"> for {project.title} on GitHub</span>
           </a>
-          <a
-            href={project.caseStudyUrl}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 transition-colors hover:text-brand-700"
-          >
-            View Case Study
-            <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-            <span className="sr-only"> for {project.title}</span>
-          </a>
+
+          {/* Only rendered when a deployment actually exists. */}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 transition-colors hover:text-brand-700"
+            >
+              Live Demo
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+              <span className="sr-only"> of {project.title}</span>
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -98,7 +107,7 @@ export default function Projects() {
           eyebrow="Portfolio"
           title="Selected"
           titleAccent="Work"
-          description="A cross-section of recent builds — marketing sites, online stores, WordPress projects and custom business software."
+          description="Full-stack applications and front-end builds. Every project links straight to its source on GitHub."
         />
 
         {/* Filters */}
