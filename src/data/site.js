@@ -12,9 +12,8 @@ export const site = {
   tagline: 'Building modern digital experiences for ambitious businesses.',
 
   email: 'deepaktechsol@gmail.com',
-  // TODO: replace these two with your real number before sharing the site.
-  phone: '+91 90000 00000',
-  whatsapp: '919000000000',         // digits only, with country code
+  phone: '+91 86673 76831',
+  whatsapp: '918667376831',         // digits only, with country code
   location: 'India · Working with clients worldwide',
   availability: 'Available for freelance projects',
 
